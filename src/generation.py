@@ -12,7 +12,7 @@ from model import GPTLanguageModel
 parser = argparse.ArgumentParser()
 parser.add_argument("--max_new_tokens", type=int, default=2000)
 parser.add_argument("--seed", type=int, default=config.seed)
-args = parser.parse_args()
+args = parser.parse_known_args()[0]
 
 torch.manual_seed(args.seed)
 

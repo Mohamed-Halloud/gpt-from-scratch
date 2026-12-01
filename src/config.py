@@ -1,12 +1,20 @@
 """Shared hyperparameters and paths."""
+import argparse
 from pathlib import Path
 
 import torch
 
+# --dataset picks the data, checkpoint, and samples files
+# (parse_known_args ignores other flags like --max_new_tokens)
+_parser = argparse.ArgumentParser()
+_parser.add_argument("--dataset", default="shakespeare")
+_args, _ = _parser.parse_known_args()
+DATASET = _args.dataset
+
 ROOT = Path(__file__).resolve().parent.parent
-DATA_PATH = ROOT / "data" / "input.txt"
-CKPT_PATH = ROOT / "checkpoints" / "model.pt"
-SAMPLES_PATH = ROOT / "results" / "samples.txt"
+DATA_PATH = ROOT / "data" / f"{DATASET}_input.txt"
+CKPT_PATH = ROOT / "checkpoints" / f"{DATASET}.pt"
+SAMPLES_PATH = ROOT / "results" / f"{DATASET}_samples.txt"
 
 # hyperparameters
 batch_size = 16      # how many independent sequences we process in parallel
