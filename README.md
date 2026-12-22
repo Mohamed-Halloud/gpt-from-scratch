@@ -36,7 +36,7 @@ experiment: training the same model on Moroccan Darija (Arabic script).
     └── requirements.txt
 
 ## Setup
-    git clone https://github.com/MohamedHD-debug/<repo-name>.git
+    git clone https://github.com/MohamedHD-debug/gpt-from-scratch.git
     cd <repo-name>
     python3 -m venv .venv
     source .venv/bin/activate
